@@ -9,10 +9,27 @@ const head = Red_Hat_Display({ subsets: ["latin"], weight: ["600"], variable: "-
 const text = Red_Hat_Text({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-text" });
 const figure = Red_Hat_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-figure" });
 
+const DESCRIPTION =
+  "A multi-chain token risk scanner. Paste a token contract or ticker from any chain and get a 0 to 100 risk score with the evidence behind every flag, read from free public sources.";
+
 export const metadata: Metadata = {
-  title: "Tripwire, a token risk scanner",
-  description:
-    "Paste a token contract or ticker from any chain and get a 0 to 100 risk score with the evidence behind every flag, read from free public sources.",
+  title: "Tripwire",
+  description: DESCRIPTION,
+  applicationName: "Tripwire",
+  keywords: [
+    "token risk scanner",
+    "rug pull checker",
+    "honeypot check",
+    "memecoin",
+    "Solana",
+    "Base",
+    "Ethereum",
+    "BNB Chain",
+    "DexScreener",
+    "whale tracker",
+  ],
+  openGraph: { type: "website", siteName: "Tripwire", title: "Tripwire", description: DESCRIPTION },
+  twitter: { card: "summary", title: "Tripwire", description: DESCRIPTION },
 };
 
 export const viewport: Viewport = {
