@@ -10,6 +10,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?logo=tailwindcss&logoColor=white)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522-339933?logo=nodedotjs&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f5b83d)](LICENSE)
 
 <img src="docs/report-console-dark.png" alt="Tripwire report in the Console look, dark mode: token name, a score out of 100, a risk tier, six engine bars with weights, and the gates before any buy" width="100%">
 
@@ -43,6 +44,7 @@
 - [Troubleshooting](#troubleshooting)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
+- [License](#license)
 - [Disclaimer](#disclaimer)
 
 ## Why Tripwire
@@ -318,6 +320,10 @@ To report a vulnerability, open a private security advisory on this repository.
 ## Contributing
 
 Issues and pull requests are welcome. Before opening a pull request, run `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm test` and `npm run test:e2e`. Engine changes need a unit test against a recorded response in `tests/fixtures`. Never add sample or made-up numbers to the interface: when data is missing, say "not checked".
+
+## License
+
+[MIT](LICENSE) © 2026 CodeMuscle. The data shown in the app belongs to its sources (DexScreener, RugCheck, GoPlus Security, honeypot.is, GeckoTerminal, Blockscout and the Solana RPC) and is used under their own terms.
 
 ## Disclaimer
 
