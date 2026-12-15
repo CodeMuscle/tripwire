@@ -1,0 +1,181 @@
+{
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "creator": "9AhKqLR67hwapvG8SA2JFXaCshXc9nALJjpKaHZrsbkw",
+  "creatorBalance": 14608202508,
+  "token": {
+    "mintAuthority": null,
+    "freezeAuthority": null,
+    "supply": 8799425303727368000,
+    "decimals": 5
+  },
+  "tokenMeta": {
+    "name": "Bonk",
+    "symbol": "Bonk",
+    "mutable": true
+  },
+  "mintAuthority": null,
+  "freezeAuthority": null,
+  "risks": [
+    {
+      "name": "Mutable metadata",
+      "level": "warn",
+      "value": "",
+      "description": "Token metadata can be changed by the owner",
+      "score": 100
+    }
+  ],
+  "score_normalised": 7,
+  "topHolders": [
+    {
+      "address": "2vPvEovB1gw8bAUqasThEv6YMAdJ77AU3RxiUNqknEiw",
+      "owner": "51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j",
+      "pct": 10.62068811393286,
+      "insider": false
+    },
+    {
+      "address": "5hpfC9VBxVcoW9opCnM2PqR6YWRLBzrBpabJTZnwwNiw",
+      "owner": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+      "pct": 9.485786249081936,
+      "insider": false
+    },
+    {
+      "address": "3Rfm6uh8YCseDSCBwtAtUudCHDM99g6WPPcr8LXhxDnS",
+      "owner": "5LnceirzvTMr1Knv2gnw71iM96q35PEGeRZ7iRiXYzA7",
+      "pct": 6.099589606518496,
+      "insider": false
+    },
+    {
+      "address": "EHQPpncJDsLdpskV7EfrR6pCZRkCqJJNcvgPRsBQzq8E",
+      "owner": "3B7XAQrLoEMDEGvX8569F9GRb9PcXXocJmj5wvhhei9z",
+      "pct": 3.0314688785068986,
+      "insider": false
+    },
+    {
+      "address": "6jFRDDFQDCasLcWVMtixuu1eQCDnMhCttXktVeL7cEYM",
+      "owner": "8Mm46CsqxiyAputDUp2cXHg41HE3BfynTeMBDwzrMZQH",
+      "pct": 2.9583231612300627,
+      "insider": false
+    },
+    {
+      "address": "6UjrgtKH463wP2oHzxi1Dmz1qudHQWeFcpCnjzUuwJBh",
+      "owner": "7Uc3WjHJrx39jFXLoAj4xSJZvHnwdFuaPocp4Me8YvYG",
+      "pct": 2.22442243519022,
+      "insider": false
+    },
+    {
+      "address": "CDV3tvd7XwNez9crbEmJpPjdNXceM1Ro5iHqTiaUKt2w",
+      "owner": "2Ejnns2Fd5gsZdFJbnkZmQEwbrgoiMc2ikKcS2z2Ps3e",
+      "pct": 1.767273927471869,
+      "insider": false
+    },
+    {
+      "address": "3G5o7G4EZFV6ayPHMMkigGRP51SgANqEUmCgu97X42x4",
+      "owner": "AVPKzX2QZ8E23SWR728yhMTnnqr9UjAZdgemfaE3qHg5",
+      "pct": 1.4849218709854075,
+      "insider": false
+    },
+    {
+      "address": "Ds3YuzGS7RVMJ85ddaGk6H1BZJZFAxAMxgcYe3JwPGHe",
+      "owner": "Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg",
+      "pct": 1.4213378635539964,
+      "insider": false
+    },
+    {
+      "address": "3bYqu63xiF13prJMhwoxozTHGeRoLdkhWXyaJEfbsdCs",
+      "owner": "1tjoQzWg21ceMAhyLVs4s2Zc1Pm27mLTcJ9EfEFu7km",
+      "pct": 1.2431748412189103,
+      "insider": false
+    }
+  ],
+  "markets": [
+    {
+      "pubkey": "EmfXt22MTwqcD8r32KAeAqqCoG4cvfnWSjrSXaq1TKSP",
+      "liquidityA": "FihAQeg4xDPmU39uwfBEoQFL9MarZFHQ21MAaoDeVPGb",
+      "liquidityB": "AuzPDsC5MpPw8tbPFgxpqc7CubmLgcxv8tGaWiyySZr9",
+      "lp": {
+        "lpLockedPct": 100,
+        "quoteUSD": 873529.9778755225,
+        "baseUSD": 0.022716331713940056
+      }
+    },
+    {
+      "pubkey": "7ws6EwwYsSS225LqE69hL2oTgCkmME22Ck13C4aoAZMa",
+      "liquidityA": "76pFwLCZuGPtd1df4QnbgLDPZTwtSs1Jq34JZtLFF4SL",
+      "liquidityB": "Ar676CHGyTsfn2GHisasuLsrK3B4osuKjXyKKs4Axx3w",
+      "lp": {
+        "lpLockedPct": 0,
+        "quoteUSD": 531809.9645021249,
+        "baseUSD": 0.010659033626920134
+      }
+    },
+    {
+      "pubkey": "yHzjrLAsZt5xAbEWQoHFMSG1BAUAKPoquY1nRsPGpSf",
+      "liquidityA": "A3vJqvti3KjzaDxuGyEGdFH4K3HL8kXJgPjoxSUqwtir",
+      "liquidityB": "CxQnnGU2K13dT5azpcD1gAAXjw7CAaYkTpnWZa13rU16",
+      "lp": {
+        "lpLockedPct": 0.00025732742605954866,
+        "quoteUSD": 116.18769226738863,
+        "baseUSD": 422523.33597966726
+      }
+    },
+    {
+      "pubkey": "7RnytZpQTqH5T25kDUWbknwW4sCvHYxcSCe42oxNZV94",
+      "liquidityA": "FnVT95MXHwzPQrtL8Ej9o1gCarQZ2e37coRYpfuSTWVU",
+      "liquidityB": "9NLF3oRj8QV7XcQn9qG8BqZNu5WMGs3Q8qoq2C9kwPmM",
+      "lp": {
+        "lpLockedPct": 0,
+        "quoteUSD": 0.09417590959720086,
+        "baseUSD": 176077.90869943443
+      }
+    },
+    {
+      "pubkey": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+      "liquidityA": "ES7yhSrYeFo4U1PfJHNRkbfCWxCwPLk2DjrEbmN8bg58",
+      "liquidityB": "4dmvFGeQH2eqa3ktNHMgm4wZ8vuTukBiK9M7gxW5oR9F",
+      "lp": {
+        "lpLockedPct": 0,
+        "quoteUSD": 115796.14317615629,
+        "baseUSD": 57732.25416953257
+      }
+    },
+    {
+      "pubkey": "31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777",
+      "liquidityA": "GdRr8u8c5deY6Sn22DLoCY6wNteb3vNTRUrJjbpf7dQf",
+      "liquidityB": "AEfbLQLmA3CiaP4kMWrXfkRjcha4XcekD9bqpriM7aYS",
+      "lp": {
+        "lpLockedPct": 0,
+        "quoteUSD": 34085.699961,
+        "baseUSD": 107436.62912087185
+      }
+    },
+    {
+      "pubkey": "v56K6QdN6ZiGktHPET3mUjrHMZd4LWUBRdxXvqNojjp",
+      "liquidityA": "Ezthwo8aKvfRmPUc7bRNuVJS4VpRKgQnK2G1NGULHFuN",
+      "liquidityB": "bLYNCLiHTy5iz7LRFw9RUW2z1rzriRcSaJbNyowHHim",
+      "lp": {
+        "lpLockedPct": 100,
+        "quoteUSD": 0.00010045116893697268,
+        "baseUSD": 82500.82714079026
+      }
+    },
+    {
+      "pubkey": "BqnpCdDLPV2pFdAaLnVidmn3G93RP2p5oRdGEY2sJGez",
+      "liquidityA": "EA5NtnGXFe2zVnoov7gAcntreefhMTqXXTGWNerx41Jm",
+      "liquidityB": "HTsaYAZ5yhpk98Dm3fDKrTueieEDX34ZkUjeacQYoVSV",
+      "lp": {
+        "lpLockedPct": 0,
+        "quoteUSD": 31296.212170290044,
+        "baseUSD": 43788.12853942367
+      }
+    }
+  ],
+  "totalHolders": 2131630,
+  "rugged": false,
+  "transferFee": {
+    "pct": 0
+  },
+  "fileMeta": {
+    "description": ""
+  },
+  "graphInsidersDetected": 48
+}

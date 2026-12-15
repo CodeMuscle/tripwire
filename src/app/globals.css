@@ -1,0 +1,196 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Furrow (deal 1/3, seed tripwire-multi-chain-memecoin-token-d573·14ce173c·2026-12-15·r0)
+ * nav: top bar, wordmark and four destinations · signature: the inspection record, a notebook card with the score and six engine rows · states: loading, empty, error, full
+ * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, ruled tables and one notebook card per screen, no map: the land metaphor does not fit tokens, so the Range is the ruled index and the record */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Furrow tokens, mapped onto shadcn/ui names. Every colour and face on the page goes through these. */
+:root {
+  color-scheme: light;
+  --color-paper: oklch(96% 0.011 85);
+  --color-paper-2: oklch(99.5% 0.005 85);
+  --color-paper-3: oklch(92% 0.016 85);
+  --color-ink: oklch(18% 0.006 60);
+  --color-ink-2: oklch(28% 0.008 60);
+  --color-muted-ink: oklch(44% 0.012 60);
+  --color-rule: oklch(88% 0.013 85);
+  --color-signal: oklch(70% 0.19 40);
+  --color-signal-ink: oklch(18% 0.006 60);
+  --color-signal-soft: oklch(91% 0.05 50);
+  --color-focus: oklch(60% 0.19 40);
+  --color-grass: oklch(48% 0.11 150);
+  --color-grass-soft: oklch(92% 0.04 150);
+  --color-red: oklch(52% 0.19 27);
+  --color-red-soft: oklch(93% 0.04 27);
+  --color-amber-ink: oklch(50% 0.12 70);
+  --color-amber-soft: oklch(93% 0.06 85);
+  --color-grid: oklch(90% 0.014 85);
+
+  --radius: 10px;
+  --radius-entry: 14px;
+  --radius-pill: 6px;
+  --shadow-lift:
+    0 1px 1px oklch(18% 0.006 60 / 0.1), 0 2px 4px -1px oklch(18% 0.006 60 / 0.1),
+    0 24px 44px -20px oklch(18% 0.006 60 / 0.42);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper-2);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper-2);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-signal);
+  --primary-foreground: var(--color-signal-ink);
+  --secondary: var(--color-paper-2);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-paper-3);
+  --muted-foreground: var(--color-muted-ink);
+  --accent: var(--color-paper-3);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-red);
+  --border: var(--color-rule);
+  --input: var(--color-muted-ink);
+  --ring: var(--color-focus);
+}
+
+@theme inline {
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-head), var(--font-text), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-figure), ui-monospace, monospace;
+  --radius-sm: var(--radius-pill);
+  --radius-md: var(--radius-pill);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius-entry);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-paper: var(--color-paper);
+  --color-paper-2: var(--color-paper-2);
+  --color-paper-3: var(--color-paper-3);
+  --color-rule: var(--color-rule);
+  --color-signal: var(--color-signal);
+  --color-signal-soft: var(--color-signal-soft);
+  --color-grass: var(--color-grass);
+  --color-grass-soft: var(--color-grass-soft);
+  --color-red: var(--color-red);
+  --color-red-soft: var(--color-red-soft);
+  --color-amber-ink: var(--color-amber-ink);
+  --color-amber-soft: var(--color-amber-soft);
+  --color-grid: var(--color-grid);
+  --shadow-lift: var(--shadow-lift);
+}
+
+@layer base {
+  * {
+    @apply border-border min-w-0;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    scrollbar-color: var(--color-muted-ink) var(--color-paper);
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.55;
+    caret-color: var(--color-signal);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-signal) 22%, transparent);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+/* Figures that get copied: addresses, amounts, times. Mono is the material here, never on labels. */
+@utility fig {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The notebook card: the inspection record's surface. */
+@utility notebook {
+  background:
+    linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / 8px 8px,
+    var(--color-paper-2);
+}
+
+@utility ruled {
+  border-top: 1px solid var(--color-ink);
+}
+
+@keyframes pulse-soft {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@utility skeleton {
+  background: var(--color-paper-3);
+  border-radius: var(--radius-pill);
+  animation: pulse-soft 0.9s var(--ease-out) infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

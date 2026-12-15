@@ -1,0 +1,587 @@
+{
+  "pairs": [
+    {
+      "chainId": "base",
+      "dexId": "aerodrome",
+      "url": "https://dexscreener.com/base/0x4e829f8a5213c42535ab84aa40bd4adcce9cba02",
+      "pairAddress": "0x4e829F8A5213c42535AB84AA40BD4aDCCE9cBa02",
+      "baseToken": {
+        "address": "0x532f27101965dd16442E59d40670FaF5eBB142E4",
+        "name": "Brett",
+        "symbol": "BRETT"
+      },
+      "quoteToken": {
+        "address": "0x4200000000000000000000000000000000000006",
+        "name": "Wrapped Ether",
+        "symbol": "WETH"
+      },
+      "priceNative": "0.000001816",
+      "priceUsd": "0.002551",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 15
+        },
+        "h6": {
+          "buys": 65,
+          "sells": 51
+        },
+        "h24": {
+          "buys": 206,
+          "sells": 143
+        }
+      },
+      "volume": {
+        "h24": 34524.46,
+        "h6": 10899.78,
+        "h1": 663.6
+      },
+      "priceChange": {
+        "h1": -0.74,
+        "h6": 4.14,
+        "h24": 0.8
+      },
+      "liquidity": {
+        "base": 82451443,
+        "quote": 136.8245,
+        "usd": 402519.65
+      },
+      "fdv": 25280156,
+      "marketCap": 25280156,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/86b556a0cb4ed7f3b6b6fecd16161f487dccebb89ed7d302b834fb1c0ce197b8?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/a413610dcfbe9159385ba8047bf744c87917d5f4f7c00e48aa41dd4f49817f3e?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/base/0x532f27101965dd16442e59d40670faf5ebb142e4?timestamp=1797369000000",
+        "websites": [
+          {
+            "url": "https://www.basedbrett.com/",
+            "label": "Website"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://twitter.com/BasedBrett",
+            "type": "twitter"
+          },
+          {
+            "url": "https://t.me/basedbrett",
+            "type": "telegram"
+          }
+        ]
+      }
+    },
+    {
+      "chainId": "base",
+      "dexId": "uniswap",
+      "url": "https://dexscreener.com/base/0xba3f945812a83471d709bce9c3ca699a19fb46f7",
+      "pairAddress": "0xBA3F945812a83471d709BCe9C3CA699A19FB46f7",
+      "labels": ["v3"],
+      "baseToken": {
+        "address": "0x532f27101965dd16442E59d40670FaF5eBB142E4",
+        "name": "Brett",
+        "symbol": "BRETT"
+      },
+      "quoteToken": {
+        "address": "0x4200000000000000000000000000000000000006",
+        "name": "Wrapped Ether",
+        "symbol": "WETH"
+      },
+      "priceNative": "0.000001818",
+      "priceUsd": "0.002564",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 17,
+          "sells": 7
+        },
+        "h24": {
+          "buys": 47,
+          "sells": 46
+        }
+      },
+      "volume": {
+        "h24": 2719.86,
+        "h6": 839.47
+      },
+      "priceChange": {
+        "h6": 4.82,
+        "h24": 4.48
+      },
+      "liquidity": {
+        "base": 87646162,
+        "quote": 300.5189,
+        "usd": 648499.27
+      },
+      "fdv": 25409153,
+      "marketCap": 25409153,
+      "pairCreatedAt": 1709041137000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/86b556a0cb4ed7f3b6b6fecd16161f487dccebb89ed7d302b834fb1c0ce197b8?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/a413610dcfbe9159385ba8047bf744c87917d5f4f7c00e48aa41dd4f49817f3e?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/base/0x532f27101965dd16442e59d40670faf5ebb142e4?timestamp=1797369000000",
+        "websites": [
+          {
+            "url": "https://www.basedbrett.com/",
+            "label": "Website"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://twitter.com/BasedBrett",
+            "type": "twitter"
+          },
+          {
+            "url": "https://t.me/basedbrett",
+            "type": "telegram"
+          }
+        ]
+      }
+    },
+    {
+      "chainId": "robinhood",
+      "dexId": "uniswap",
+      "url": "https://dexscreener.com/robinhood/0x6d6548c035fd8c86880e10624d451d24e3059349",
+      "pairAddress": "0x6D6548c035Fd8C86880E10624d451D24E3059349",
+      "labels": ["v3"],
+      "baseToken": {
+        "address": "0x105CcA066775368454bf243D3dD4c623C7E6150c",
+        "name": "Brett on Hood",
+        "symbol": "BRETT"
+      },
+      "quoteToken": {
+        "address": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+        "name": "Robinhood Wrapped ETH",
+        "symbol": "WETH"
+      },
+      "priceNative": "0.000000002678",
+      "priceUsd": "0.000003713",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 1,
+          "sells": 0
+        },
+        "h24": {
+          "buys": 1,
+          "sells": 0
+        }
+      },
+      "volume": {
+        "h24": 0.32,
+        "h6": 0.32
+      },
+      "priceChange": {},
+      "liquidity": {
+        "base": 723448976,
+        "quote": 0.5638,
+        "usd": 3467.84
+      },
+      "fdv": 3622,
+      "marketCap": 3622,
+      "pairCreatedAt": 1786373099000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/V6ucYGFj9Q7GME9O?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/NhllcSRhVSrd6nl4?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/robinhood/0x105cca066775368454bf243d3dd4c623c7e6150c?timestamp=1797369000000",
+        "websites": [
+          {
+            "url": "https://brettonhood.meme/",
+            "label": "Website"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://x.com/BrettonHood_",
+            "type": "twitter"
+          },
+          {
+            "url": "https://t.me/brettonhoodcommunity",
+            "type": "telegram"
+          }
+        ]
+      }
+    },
+    {
+      "chainId": "base",
+      "dexId": "pancakeswap",
+      "url": "https://dexscreener.com/base/0x75cc10fdcea4b7d13c115abb08240ac9c9be6f2f",
+      "pairAddress": "0x75CC10fdcEa4b7D13c115ABB08240ac9c9Be6f2f",
+      "baseToken": {
+        "address": "0x532f27101965dd16442E59d40670FaF5eBB142E4",
+        "name": "Brett",
+        "symbol": "BRETT"
+      },
+      "quoteToken": {
+        "address": "0x4200000000000000000000000000000000000006",
+        "name": "Wrapped Ether",
+        "symbol": "WETH"
+      },
+      "priceNative": "0.000001801",
+      "priceUsd": "0.002498",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h6": {
+          "buys": 1,
+          "sells": 0
+        },
+        "h24": {
+          "buys": 4,
+          "sells": 4
+        }
+      },
+      "volume": {
+        "h24": 0.74,
+        "h6": 0.17
+      },
+      "priceChange": {
+        "h6": 1.25,
+        "h24": 0.7
+      },
+      "liquidity": {
+        "base": 29368357,
+        "quote": 14.2767,
+        "usd": 93180.01
+      },
+      "fdv": 24760308,
+      "marketCap": 24760308,
+      "pairCreatedAt": 1723526243000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/86b556a0cb4ed7f3b6b6fecd16161f487dccebb89ed7d302b834fb1c0ce197b8?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/a413610dcfbe9159385ba8047bf744c87917d5f4f7c00e48aa41dd4f49817f3e?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/base/0x532f27101965dd16442e59d40670faf5ebb142e4?timestamp=1797369000000",
+        "websites": [
+          {
+            "url": "https://www.basedbrett.com/",
+            "label": "Website"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://twitter.com/BasedBrett",
+            "type": "twitter"
+          },
+          {
+            "url": "https://t.me/basedbrett",
+            "type": "telegram"
+          }
+        ]
+      }
+    },
+    {
+      "chainId": "base",
+      "dexId": "aero",
+      "url": "https://dexscreener.com/base/0xfa9c1d85b8a9879b2cfe0153e9d25aecaf6e6e2f",
+      "pairAddress": "0xFA9C1d85B8A9879b2cFE0153E9D25aeCAF6e6E2F",
+      "baseToken": {
+        "address": "0x532f27101965dd16442E59d40670FaF5eBB142E4",
+        "name": "Brett",
+        "symbol": "BRETT"
+      },
+      "quoteToken": {
+        "address": "0x4200000000000000000000000000000000000006",
+        "name": "Wrapped Ether",
+        "symbol": "WETH"
+      },
+      "priceNative": "0.000001815",
+      "priceUsd": "0.002549",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 1,
+          "sells": 21
+        },
+        "h6": {
+          "buys": 84,
+          "sells": 91
+        },
+        "h24": {
+          "buys": 271,
+          "sells": 271
+        }
+      },
+      "volume": {
+        "h24": 11785.31,
+        "h6": 3612.92,
+        "h1": 533.52
+      },
+      "priceChange": {
+        "h1": -0.73,
+        "h6": 3.58,
+        "h24": 0.64
+      },
+      "liquidity": {
+        "base": 4292989,
+        "quote": 1.06629,
+        "usd": 12442.63
+      },
+      "fdv": 25264316,
+      "marketCap": 25264316,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/86b556a0cb4ed7f3b6b6fecd16161f487dccebb89ed7d302b834fb1c0ce197b8?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/a413610dcfbe9159385ba8047bf744c87917d5f4f7c00e48aa41dd4f49817f3e?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/base/0x532f27101965dd16442e59d40670faf5ebb142e4?timestamp=1797369000000",
+        "websites": [
+          {
+            "url": "https://www.basedbrett.com/",
+            "label": "Website"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://twitter.com/BasedBrett",
+            "type": "twitter"
+          },
+          {
+            "url": "https://t.me/basedbrett",
+            "type": "telegram"
+          }
+        ]
+      }
+    },
+    {
+      "chainId": "bsc",
+      "dexId": "pancakeswap",
+      "url": "https://dexscreener.com/bsc/0x3a08ae820cf1483ed3ac9c33cc100913299d0e12",
+      "pairAddress": "0x3A08AE820cf1483ED3Ac9c33CC100913299D0e12",
+      "labels": ["v3"],
+      "baseToken": {
+        "address": "0xA7440029ecA41dEaBd8775Ef1D6086b37d4dF8D6",
+        "name": "Brett",
+        "symbol": "BRETT"
+      },
+      "quoteToken": {
+        "address": "0x55d398326f99059fF775485246999027B3197955",
+        "name": "Tether USD",
+        "symbol": "USDT"
+      },
+      "priceNative": "0.002551",
+      "priceUsd": "0.002551",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 1
+        },
+        "h1": {
+          "buys": 17,
+          "sells": 26
+        },
+        "h6": {
+          "buys": 337,
+          "sells": 323
+        },
+        "h24": {
+          "buys": 927,
+          "sells": 969
+        }
+      },
+      "volume": {
+        "h24": 85037.86,
+        "h6": 31111.06,
+        "h1": 1611.43,
+        "m5": 10.02
+      },
+      "priceChange": {
+        "m5": -0.02,
+        "h1": -0.62,
+        "h6": 4.04,
+        "h24": 0.31
+      },
+      "liquidity": {
+        "base": 47727979,
+        "quote": 127944,
+        "usd": 249739.46
+      },
+      "fdv": 142987,
+      "marketCap": 142987,
+      "pairCreatedAt": 1759958390000
+    },
+    {
+      "chainId": "ethereum",
+      "dexId": "uniswap",
+      "url": "https://dexscreener.com/ethereum/0x16ac64ddfacca437be7fe0da0c45bcd97227588a",
+      "pairAddress": "0x16aC64ddFaCca437bE7FE0dA0c45Bcd97227588a",
+      "labels": ["v2"],
+      "baseToken": {
+        "address": "0x240D6FAF8c3B1A7394e371792A3bf9D28DD65515",
+        "name": "Brett",
+        "symbol": "BRETT"
+      },
+      "quoteToken": {
+        "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "name": "Wrapped Ether",
+        "symbol": "WETH"
+      },
+      "priceNative": "0.000003886",
+      "priceUsd": "0.005456",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 2
+        },
+        "h6": {
+          "buys": 0,
+          "sells": 2
+        },
+        "h24": {
+          "buys": 4,
+          "sells": 2
+        }
+      },
+      "volume": {
+        "h24": 936.99,
+        "h6": 521.3,
+        "h1": 521.3
+      },
+      "priceChange": {
+        "h1": -1.71,
+        "h6": -1.71,
+        "h24": -2.53
+      },
+      "liquidity": {
+        "base": 6242989,
+        "quote": 24.2617,
+        "usd": 68134.93
+      },
+      "fdv": 374468,
+      "marketCap": 378819,
+      "pairCreatedAt": 1689229583000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/e7b6b8f9f7277beeb7f9e08ea9407967cff38906ed532cb5ff70995b3bcfe4c7?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/9a42656feebf25c40da5c4a76f146f0888ef96839c1ca0486b195b7e5af16dea?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/ethereum/0x240d6faf8c3b1a7394e371792a3bf9d28dd65515?timestamp=1797369000000",
+        "websites": [
+          {
+            "url": "https://brettcoineth.vip/",
+            "label": "Website"
+          },
+          {
+            "url": "https://linktr.ee/brettcoineth.vip",
+            "label": "Socials"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://x.com/brettether",
+            "type": "twitter"
+          },
+          {
+            "url": "https://t.me/brettcoinchat",
+            "type": "telegram"
+          }
+        ]
+      }
+    },
+    {
+      "chainId": "ethereum",
+      "dexId": "uniswap",
+      "url": "https://dexscreener.com/ethereum/0x95f2610d0475d72e75bfcbd8bb7ecafe1f351b8d",
+      "pairAddress": "0x95F2610D0475d72E75BFCBD8bb7ecafe1f351B8D",
+      "labels": ["v2"],
+      "baseToken": {
+        "address": "0x80eE5c641A8fFC607545219a3856562F56427FE9",
+        "name": "Brett",
+        "symbol": "BRETT"
+      },
+      "quoteToken": {
+        "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "name": "Wrapped Ether",
+        "symbol": "WETH"
+      },
+      "priceNative": "0.0000007629",
+      "priceUsd": "0.001075",
+      "txns": {
+        "m5": {
+          "buys": 0,
+          "sells": 0
+        },
+        "h1": {
+          "buys": 0,
+          "sells": 1
+        },
+        "h6": {
+          "buys": 0,
+          "sells": 1
+        },
+        "h24": {
+          "buys": 1,
+          "sells": 1
+        }
+      },
+      "volume": {
+        "h24": 16.31,
+        "h6": 15.81,
+        "h1": 15.81
+      },
+      "priceChange": {
+        "h1": 2.47,
+        "h6": 2.47,
+        "h24": 2.47
+      },
+      "liquidity": {
+        "base": 28644500,
+        "quote": 21.8555,
+        "usd": 61622.43
+      },
+      "fdv": 107564,
+      "marketCap": 107564,
+      "pairCreatedAt": 1693001651000,
+      "info": {
+        "imageUrl": "https://cdn.dexscreener.com/cms/images/875d2ef667c0855e72ebf0906c03b636b5fb8470eef5ad8fba4806043e7828cd?width=800&height=800&quality=95&format=auto",
+        "header": "https://cdn.dexscreener.com/cms/images/e3dbe96811758beb915654570fb4f02f17607d48f672294c000fac43d2dde091?width=1500&height=500&quality=95&format=auto",
+        "openGraph": "https://cdn.dexscreener.com/token-images/og/ethereum/0x80ee5c641a8ffc607545219a3856562f56427fe9?timestamp=1797369000000",
+        "websites": [
+          {
+            "url": "https://brettoneth.online/",
+            "label": "Website"
+          },
+          {
+            "url": "https://linktr.ee/brett_on_eth",
+            "label": "Linktree"
+          }
+        ],
+        "socials": [
+          {
+            "url": "https://twitter.com/Brett_Eth_0x80E",
+            "type": "twitter"
+          },
+          {
+            "url": "https://t.me/BrettOn_ETH",
+            "type": "telegram"
+          }
+        ]
+      }
+    }
+  ]
+}
