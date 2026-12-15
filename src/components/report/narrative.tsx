@@ -95,7 +95,11 @@ function AiRead({ report }: { report: Report }) {
           ) : null}
           {state.status === "done" ? <Verdict v={state.verdict} usage={state.usage} /> : null}
           <div className="flex flex-wrap items-center gap-3">
-            <Button variant={state.status === "done" ? "secondary" : "primary"} onClick={run}>
+            <Button
+              variant={state.status === "done" ? "secondary" : "primary"}
+              onClick={run}
+              data-command={state.status === "done" ? "Run the AI read again" : "Run the AI read"}
+            >
               {state.status === "done" ? "Run it again" : "Run AI read"}
             </Button>
             <p className="text-muted-foreground text-sm">
@@ -117,7 +121,7 @@ const ORIGINALITY: Record<AiVerdict["originality"], string> = {
 
 function Verdict({ v, usage }: { v: AiVerdict; usage: string }) {
   return (
-    <div className="border-ink space-y-3 border-l-2 pl-4">
+    <div className="border-rule-2 space-y-3 border-l-2 pl-4">
       <p className="flex flex-wrap items-baseline gap-3">
         {v.score !== null ? (
           <span className="fig text-3xl">
@@ -185,7 +189,7 @@ function Verdict({ v, usage }: { v: AiVerdict; usage: string }) {
 export function NarrativeView({ report }: { report: Report }) {
   const n = report.narrative;
   return (
-    <section aria-labelledby="narrative-title" className="space-y-4">
+    <section aria-labelledby="narrative-title" className="panel sweep fx-edge space-y-4">
       <SectionHead title="Story and listing" id="narrative-title">
         Free checks are scored in the narrative engine
       </SectionHead>

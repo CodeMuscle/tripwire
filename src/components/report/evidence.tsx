@@ -7,7 +7,7 @@ import { NotChecked, SectionHead, SourceLink, TONE_TEXT, TONE_WORD, ToneMark } f
 function EngineBlock({ e }: { e: Engine }) {
   return (
     <section id={`engine-${e.key}`} aria-labelledby={`engine-${e.key}-title`} className="scroll-mt-24">
-      <div className="border-ink flex items-baseline justify-between gap-3 border-t pt-3">
+      <div className="border-rule-2 flex items-baseline justify-between gap-3 border-t pt-3">
         <h3 id={`engine-${e.key}-title`} className="text-lg">
           {e.name}
         </h3>
@@ -58,7 +58,7 @@ function EngineBlock({ e }: { e: Engine }) {
 
 export function Evidence({ report }: { report: Report }) {
   return (
-    <section aria-labelledby="evidence-title" className="space-y-6">
+    <section aria-labelledby="evidence-title" className="panel sweep fx-edge space-y-6">
       <h2 id="evidence-title" className="text-2xl">
         Evidence by engine
       </h2>
@@ -88,7 +88,7 @@ function changeTone(v: number | null) {
 export function MarketFactsView({ report }: { report: Report }) {
   const m = report.market;
   return (
-    <section aria-labelledby="market-title" className="space-y-3">
+    <section aria-labelledby="market-title" className="panel sweep fx-edge space-y-3">
       <SectionHead title="Market" id="market-title">
         {m ? (
           <SourceLink
@@ -122,7 +122,7 @@ export function MarketFactsView({ report }: { report: Report }) {
 
 export function SourcesView({ report }: { report: Report }) {
   return (
-    <section aria-labelledby="sources-title" className="space-y-3">
+    <section aria-labelledby="sources-title" className="panel sweep fx-edge space-y-3">
       <SectionHead title="Sources for this read" id="sources-title" />
       <ul className="grid gap-x-8 sm:grid-cols-2">
         {report.sources.map((s) => (

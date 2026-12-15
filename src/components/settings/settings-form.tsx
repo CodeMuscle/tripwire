@@ -7,6 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { isAnthropicKey } from "@/lib/ai";
 import { useHydrated } from "@/hooks/store";
+import { setLook, useLook, type Look } from "@/hooks/theme";
+import { ThemeToggle } from "@/components/shell/theme-toggle";
+import { cn } from "@/lib/utils";
 import { aiKey, DEFAULT_SETTINGS, PUBLIC_SOLANA_RPC, settingsStore, useAiKey, useSettings } from "@/hooks/settings";
 
 function Saved({ show }: { show: boolean }) {
@@ -37,7 +40,7 @@ function AiKeyForm() {
   const [saved, flash] = useFlash();
 
   return (
-    <section aria-labelledby="ai-title" className="space-y-4">
+    <section aria-labelledby="ai-title" className="panel sweep fx-edge space-y-4">
       <SectionHead title="Anthropic key for the AI read" id="ai-title" />
       <p className="text-ink-2 max-w-[68ch] text-[15px]">
         The AI read is optional. It runs in this browser and sends your key to api.anthropic.com only, never to
@@ -87,6 +90,7 @@ function AiKeyForm() {
           <Label htmlFor="ai-key">{key ? "Replace the key" : "API key"}</Label>
           <Input
             id="ai-key"
+            data-command="Enter your Anthropic key"
             type="password"
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
@@ -108,7 +112,7 @@ function AiKeyForm() {
             type="checkbox"
             checked={remember}
             onChange={(e) => setRemember(e.target.checked)}
-            className="size-4 accent-[var(--color-ink)]"
+            className="size-4 accent-[var(--color-signal)]"
           />
           Remember it in this browser. Leave unticked on a shared computer.
         </label>
@@ -128,7 +132,7 @@ function SolanaForm() {
   const [error, setError] = useState<string | null>(null);
   const [saved, flash] = useFlash();
   return (
-    <section aria-labelledby="sol-title" className="space-y-4">
+    <section aria-labelledby="sol-title" className="panel sweep fx-edge space-y-4">
       <SectionHead title="Solana access for wallet activity" id="sol-title" />
       <p className="text-ink-2 max-w-[68ch] text-[15px]">
         Reading what your Solana wallets bought takes many RPC calls, and the public endpoint limits them hard. A free
@@ -152,6 +156,7 @@ function SolanaForm() {
           <Label htmlFor="helius">Helius API key</Label>
           <Input
             id="helius"
+            data-command="Enter a Helius key"
             type="password"
             value={helius}
             onChange={(e) => setHelius(e.target.value)}
@@ -200,7 +205,7 @@ function ScanPrefs() {
   const [error, setError] = useState<string | null>(null);
   const [saved, flash] = useFlash();
   return (
-    <section aria-labelledby="prefs-title" className="space-y-4">
+    <section aria-labelledby="prefs-title" className="panel sweep fx-edge space-y-4">
       <SectionHead title="Scanning" id="prefs-title" />
       <form
         className="max-w-xl space-y-3"
@@ -220,6 +225,7 @@ function ScanPrefs() {
           <Label htmlFor="min-usd">Smallest whale trade to list, in dollars</Label>
           <Input
             id="min-usd"
+            data-command="Set the smallest whale trade"
             inputMode="numeric"
             value={min}
             onChange={(e) => setMin(e.target.value)}
@@ -248,10 +254,70 @@ function ScanPrefs() {
           type="checkbox"
           checked={s.autoRefresh}
           onChange={(e) => settingsStore.set((x) => ({ ...x, autoRefresh: e.target.checked }))}
-          className="size-4 accent-[var(--color-ink)]"
+          className="size-4 accent-[var(--color-signal)]"
         />
         Rescan the open token every 60 seconds while the tab is in view
       </label>
+    </section>
+  );
+}
+
+const LOOKS: { id: Look; name: string; line: string; swatch: string[] }[] = [
+  {
+    id: "console",
+    name: "Console",
+    line: "An instrument panel: graphite in three steps, hairline panels, amber for what you act on.",
+    swatch: ["oklch(21% 0.009 250)", "oklch(29% 0.01 250)", "oklch(82% 0.15 80)"],
+  },
+  {
+    id: "vantage",
+    name: "Vantage",
+    line: "A scanner at night: blue-black ground, steel ink, corner ticks, one lime signal for findings.",
+    swatch: ["oklch(17% 0.014 235)", "oklch(27% 0.014 235)", "oklch(89% 0.19 126)"],
+  },
+];
+
+function Appearance() {
+  const look = useLook();
+  return (
+    <section aria-labelledby="look-title" className="panel sweep fx-edge space-y-4">
+      <SectionHead title="Appearance" id="look-title" />
+      <div className="flex flex-wrap items-center gap-3">
+        <p className="text-ink-2 text-[15px]">Colour mode</p>
+        <ThemeToggle />
+      </div>
+      <fieldset className="space-y-2">
+        <legend className="text-ink-2 mb-2 text-[15px]">Look</legend>
+        <div className="grid max-w-3xl gap-3 sm:grid-cols-2">
+          {LOOKS.map((l) => (
+            <label
+              key={l.id}
+              className={cn(
+                "border-rule hover:border-rule-2 relative flex cursor-pointer gap-3 rounded-lg border p-3 transition-colors duration-[var(--dur-micro)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--color-focus)]",
+                look === l.id && "border-signal bg-signal-soft/40",
+              )}
+            >
+              <input
+                type="radio"
+                name="look"
+                value={l.id}
+                checked={look === l.id}
+                onChange={() => setLook(l.id)}
+                className="sr-only"
+              />
+              <span aria-hidden="true" className="flex h-10 w-16 shrink-0 overflow-hidden rounded-md">
+                {l.swatch.map((c) => (
+                  <span key={c} className="flex-1" style={{ background: c }} />
+                ))}
+              </span>
+              <span>
+                <span className="text-ink block font-medium">{l.name}</span>
+                <span className="text-muted-foreground block text-sm">{l.line}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
     </section>
   );
 }
@@ -268,12 +334,21 @@ export function SettingsForm() {
       </header>
       {ready ? (
         <>
+          <Appearance />
           <AiKeyForm />
           <SolanaForm />
           <ScanPrefs />
         </>
       ) : (
-        <Skeleton className="h-96 w-full max-w-xl" />
+        <div className="space-y-6" aria-busy="true" aria-label="Loading your settings">
+          {[160, 260, 300, 220].map((h) => (
+            <div key={h} className="panel space-y-3">
+              <Skeleton className="h-6 w-56" />
+              <Skeleton className="h-4 w-full max-w-lg" />
+              <Skeleton className="w-full max-w-xl" style={{ height: h - 90 }} />
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

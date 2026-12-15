@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { NotChecked, SectionHead, Skeleton, SourceLink } from "@/components/report/bits";
+import { ErrorNote, NotChecked, SectionHead, Skeleton, SourceLink } from "@/components/report/bits";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CHAINS, chainInfo } from "@/lib/chains";
@@ -60,7 +60,7 @@ function Rows({ rows, chain, showFails }: { rows: TrendRow[]; chain: string; sho
             <TableCell className="text-right">
               <Link
                 href={`/?chain=${chain}&address=${encodeURIComponent(r.token)}`}
-                className="border-ink bg-paper-2 text-ink hover:bg-paper-3 inline-flex min-h-8 items-center rounded-md border px-3 text-sm font-medium no-underline shadow-[0_2px_0_var(--color-ink)]"
+                className="border-rule-2 bg-paper-2 text-ink hover:bg-paper-3 inline-flex min-h-8 items-center rounded-md border px-3 text-sm font-medium no-underline"
               >
                 Scan
               </Link>
@@ -100,7 +100,7 @@ export function Trending() {
         <Tabs value={MAIN.includes(chain) ? chain : ""} onValueChange={go}>
           <TabsList aria-label="Chain">
             {MAIN.map((c) => (
-              <TabsTrigger key={c} value={c}>
+              <TabsTrigger key={c} value={c} data-command={`Trending on ${chainInfo(c).name}`}>
                 {chainInfo(c).name}
               </TabsTrigger>
             ))}
@@ -130,12 +130,10 @@ export function Trending() {
           ))}
         </div>
       ) : data.status === "error" ? (
-        <p role="alert" className="bg-red-soft text-red rounded-md px-3 py-2 text-[15px]">
-          {data.error}
-        </p>
+        <ErrorNote onRetry={data.retry}>Not checked. {data.error}</ErrorNote>
       ) : (
         <>
-          <section aria-labelledby="pass-title" className="space-y-3">
+          <section aria-labelledby="pass-title" className="panel sweep fx-edge space-y-3">
             <SectionHead title={`Passes every filter: ${pass.length}`} id="pass-title">
               Read {ago(data.data.readAt)} from{" "}
               <SourceLink
@@ -151,7 +149,7 @@ export function Trending() {
             )}
           </section>
           {fail.length ? (
-            <section aria-labelledby="fail-title" className="space-y-3">
+            <section aria-labelledby="fail-title" className="panel sweep fx-edge space-y-3">
               <SectionHead title={`Filtered out: ${fail.length}`} id="fail-title">
                 A missing value fails its filter
               </SectionHead>

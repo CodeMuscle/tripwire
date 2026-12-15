@@ -58,6 +58,7 @@ function AddForm() {
         <Label htmlFor="w-address">Wallet address</Label>
         <Input
           id="w-address"
+          data-command="Add a wallet"
           value={address}
           onChange={(e) => setAddress(e.target.value)}
           spellCheck={false}
@@ -130,12 +131,13 @@ function ImportExport({ list }: { list: Wallet[] }) {
   };
 
   return (
-    <section aria-labelledby="io-title" className="space-y-3">
+    <section aria-labelledby="io-title" className="panel sweep fx-edge space-y-3">
       <SectionHead title="Import and export" id="io-title" />
       <div className="flex flex-wrap gap-3">
         <Button
           variant="secondary"
           disabled={!list.length}
+          data-command="Export the wallet list"
           onClick={() => {
             const blob = new Blob([exportWallets(list)], { type: "application/json" });
             const a = document.createElement("a");
@@ -148,7 +150,7 @@ function ImportExport({ list }: { list: Wallet[] }) {
           <Download className="size-4" aria-hidden="true" />
           Export {list.length} as JSON
         </Button>
-        <Button variant="secondary" onClick={() => file.current?.click()}>
+        <Button variant="secondary" onClick={() => file.current?.click()} data-command="Import wallets from a file">
           <Upload className="size-4" aria-hidden="true" />
           Import a file
         </Button>
@@ -316,12 +318,16 @@ function Activity({ list }: { list: Wallet[] }) {
   const usable = list.filter((w) => w.chain === "solana" || chainInfo(w.chain).bs).length;
 
   return (
-    <section aria-labelledby="act-title" className="space-y-4">
+    <section aria-labelledby="act-title" className="panel sweep fx-edge space-y-4">
       <SectionHead title="Recent activity" id="act-title">
         Read from this browser
       </SectionHead>
       <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={load} disabled={!usable || state.status === "loading"}>
+        <Button
+          onClick={load}
+          disabled={!usable || state.status === "loading"}
+          data-command="Read the wallets' recent activity"
+        >
           {state.status === "ready" ? "Read again" : "Read recent activity"}
         </Button>
         {state.status === "loading" ? (
@@ -354,7 +360,7 @@ function Activity({ list }: { list: Wallet[] }) {
           <div className="space-y-2">
             <h3 className="text-lg">Bought by two or more of your wallets</h3>
             {conv.length ? (
-              <ul className="border-ink border-t">
+              <ul className="border-rule-2 border-t">
                 {conv.map((c) => (
                   <li
                     key={`${c.chain}:${c.token}`}
@@ -369,7 +375,7 @@ function Activity({ list }: { list: Wallet[] }) {
                     </span>
                     <Link
                       href={`/?chain=${c.chain}&address=${encodeURIComponent(c.token)}`}
-                      className="border-ink bg-paper-2 text-ink hover:bg-paper-3 ml-auto inline-flex min-h-8 items-center rounded-md border px-3 text-sm font-medium no-underline shadow-[0_2px_0_var(--color-ink)]"
+                      className="border-rule-2 bg-paper-2 text-ink hover:bg-paper-3 ml-auto inline-flex min-h-8 items-center rounded-md border px-3 text-sm font-medium no-underline"
                     >
                       Scan it
                     </Link>
@@ -484,14 +490,22 @@ export function Wallets() {
         </p>
       </header>
       {!ready ? (
-        <Skeleton className="h-64 w-full" />
+        <div className="space-y-8" aria-busy="true" aria-label="Loading your wallets">
+          {[200, 260].map((h) => (
+            <div key={h} className="panel space-y-3" style={{ minHeight: h }}>
+              <Skeleton className="h-6 w-48" />
+              <Skeleton className="h-10 w-full max-w-xl" />
+              <Skeleton className="h-10 w-full max-w-xl" />
+            </div>
+          ))}
+        </div>
       ) : (
         <>
-          <section aria-labelledby="add-title" className="space-y-3">
+          <section aria-labelledby="add-title" className="panel sweep fx-edge space-y-3">
             <SectionHead title="Add a wallet" id="add-title" />
             <AddForm />
           </section>
-          <section aria-labelledby="list-title" className="space-y-3">
+          <section aria-labelledby="list-title" className="panel sweep fx-edge space-y-3">
             <SectionHead title={`On your list: ${list.length}`} id="list-title" />
             {list.length ? (
               <Tabs

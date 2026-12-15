@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LINKS } from "@/lib/chains";
 import { useFetch } from "@/hooks/use-scan";
+import { useSchemeKey } from "@/hooks/theme";
 import { NotChecked, SectionHead, Skeleton, SourceLink } from "./bits";
 
 interface Candle {
@@ -24,9 +25,16 @@ const FRAMES = [
 ] as const;
 type Frame = (typeof FRAMES)[number]["id"];
 
-/** Lightweight Charts parses rgb and hex, not oklch, so resolve the tokens through a canvas pixel. */
+/**
+ * Lightweight Charts parses rgb and hex, not oklch or color-mix, so resolve the token on a probe
+ * element (which settles var() and color-mix) and then through a canvas pixel.
+ */
 function tokenColor(name: string, alpha = 1): string {
-  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const probe = document.createElement("span");
+  probe.style.color = `var(${name})`;
+  document.body.appendChild(probe);
+  const v = getComputedStyle(probe).color;
+  probe.remove();
   const c = document.createElement("canvas");
   c.width = c.height = 1;
   const ctx = c.getContext("2d");
@@ -57,8 +65,11 @@ export function PriceChart({ chain, pool }: { chain: string; pool: string }) {
       : fetched.status === "error"
         ? fetched
         : { status: "loading" as const };
+  const retry = fetched.retry;
   const box = useRef<HTMLDivElement>(null);
   const candles = state.status === "ready" ? state.candles : null;
+  // Redraw in the new colours when the mode or look changes.
+  const scheme = useSchemeKey();
 
   useEffect(() => {
     if (!candles || !candles.length || !box.current) return;
@@ -99,30 +110,32 @@ export function PriceChart({ chain, pool }: { chain: string; pool: string }) {
       priceLineVisible: false,
     });
     ch.priceScale("vol").applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+    const volUp = tokenColor("--color-grass", 0.35);
+    const volDown = tokenColor("--color-red", 0.35);
     vol.setData(
       candles.map((k) => ({
         time: k.time as UTCTimestamp,
         value: k.volume,
-        color: k.close >= k.open ? tokenColor("--color-grass", 0.35) : tokenColor("--color-red", 0.35),
+        color: k.close >= k.open ? volUp : volDown,
       })),
     );
     ch.timeScale().fitContent();
     return () => {
       ch.remove();
     };
-  }, [candles, tf]);
+  }, [candles, tf, scheme]);
 
   const last = state.status === "ready" && state.candles.length ? state.candles[state.candles.length - 1] : null;
 
   return (
-    <section aria-labelledby="chart-title" className="space-y-3">
+    <section aria-labelledby="chart-title" className="panel sweep fx-edge space-y-3">
       <SectionHead title="Price, main pool" id="chart-title">
         <SourceLink source={{ label: "GeckoTerminal", url: LINKS.gecko(chain, pool) }} />
       </SectionHead>
       <Tabs value={tf} onValueChange={(v) => setTf(v as Frame)}>
         <TabsList aria-label="Candle size" className="w-fit">
           {FRAMES.map((f) => (
-            <TabsTrigger key={f.id} value={f.id}>
+            <TabsTrigger key={f.id} value={f.id} data-command={`Chart: ${f.label} candles`}>
               {f.label}
             </TabsTrigger>
           ))}
@@ -131,7 +144,16 @@ export function PriceChart({ chain, pool }: { chain: string; pool: string }) {
       {state.status === "loading" ? (
         <Skeleton className="h-[320px] w-full" />
       ) : state.status === "error" ? (
-        <NotChecked>Candles could not be loaded: {state.error}.</NotChecked>
+        <div className="space-y-2">
+          <NotChecked>Candles could not be loaded: {state.error}.</NotChecked>
+          <button
+            type="button"
+            onClick={retry}
+            className="text-ink-2 hover:text-ink cursor-pointer text-sm underline underline-offset-2"
+          >
+            Try the candles again
+          </button>
+        </div>
       ) : !state.candles.length ? (
         <NotChecked>GeckoTerminal has no candles for this pool yet.</NotChecked>
       ) : (

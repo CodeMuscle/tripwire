@@ -29,6 +29,7 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
       variant="ghost"
       size="sm"
       aria-label={done ? "Copied" : label}
+      data-command={label}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
@@ -97,7 +98,10 @@ export function Record({
   const wait = nextAt ? Math.max(0, Math.ceil((nextAt - now) / 1000)) : null;
 
   return (
-    <section aria-labelledby="record-title" className="notebook shadow-lift ring-ink rounded-xl p-5 ring-1 sm:p-7">
+    <section
+      aria-labelledby="record-title"
+      className="notebook shadow-lift ring-rule-2 sweep fx-edge relative rounded-xl p-5 ring-1 sm:p-7"
+    >
       <div className="flex flex-wrap items-start gap-4">
         {m?.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -203,7 +207,14 @@ export function Record({
         {refreshError ? (
           <span className="text-red">Last refresh failed: {refreshError}. Showing the previous read.</span>
         ) : null}
-        <Button variant="secondary" size="sm" className="ml-auto" onClick={onRefresh} disabled={refreshing}>
+        <Button
+          variant="secondary"
+          size="sm"
+          className="ml-auto"
+          onClick={onRefresh}
+          disabled={refreshing}
+          data-command="Rescan this token now"
+        >
           <RefreshCw className={cn("size-4", refreshing && "animate-spin")} aria-hidden="true" />
           Refresh now
         </Button>

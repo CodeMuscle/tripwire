@@ -34,6 +34,8 @@ export function SourceLink({ source, className }: { source: SourceRef; className
   return (
     <a
       href={source.url}
+      data-command={`Open ${source.label}`}
+      data-command-hint="New tab"
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
@@ -50,7 +52,7 @@ export function SourceLink({ source, className }: { source: SourceRef; className
 
 export function SectionHead({ title, children, id }: { title: string; children?: React.ReactNode; id?: string }) {
   return (
-    <div className="border-ink flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t pt-3">
+    <div className="border-rule flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b pb-3">
       <h2 id={id} className="text-xl">
         {title}
       </h2>
@@ -69,6 +71,27 @@ export function NotChecked({ children, checked = false }: { children: React.Reac
   );
 }
 
-export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("skeleton", className)} aria-hidden="true" />;
+export function Skeleton({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  return <div className={cn("skeleton", className)} style={style} aria-hidden="true" />;
+}
+
+/** A source or request failed. Says what failed, in plain words, and offers one way forward. */
+export function ErrorNote({ children, onRetry }: { children: React.ReactNode; onRetry?: () => void }) {
+  return (
+    <div
+      role="alert"
+      className="border-red/30 bg-red-soft text-red flex flex-wrap items-center gap-x-4 gap-y-2 rounded-md border px-3 py-2 text-[15px]"
+    >
+      <p className="min-w-0 flex-1">{children}</p>
+      {onRetry ? (
+        <button
+          type="button"
+          onClick={onRetry}
+          className="border-red/40 hover:bg-red/10 text-red inline-flex min-h-8 cursor-pointer items-center rounded-md border px-3 text-sm font-medium"
+        >
+          Try again
+        </button>
+      ) : null}
+    </div>
+  );
 }

@@ -29,22 +29,25 @@ export async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> 
  * reads as loading without resetting state inside an effect.
  */
 export function useFetch<T>(url: string | null) {
-  const [res, setRes] = useState<{ url: string; data?: T; error?: string } | null>(null);
+  const [res, setRes] = useState<{ key: string; data?: T; error?: string } | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const key = url ? `${attempt}|${url}` : null;
   useEffect(() => {
-    if (!url) return;
+    if (!url || !key) return;
     const c = new AbortController();
     getJson<T>(url, c.signal).then(
-      (data) => setRes({ url, data }),
+      (data) => setRes({ key, data }),
       (e: Error) => {
-        if (e.name !== "AbortError") setRes({ url, error: e.message });
+        if (e.name !== "AbortError") setRes({ key, error: e.message });
       },
     );
     return () => c.abort();
-  }, [url]);
-  if (!url) return { status: "idle" as const };
-  if (!res || res.url !== url) return { status: "loading" as const };
-  if (res.error !== undefined) return { status: "error" as const, error: res.error };
-  return { status: "ready" as const, data: res.data as T };
+  }, [url, key]);
+  const retry = () => setAttempt((n) => n + 1);
+  if (!url) return { status: "idle" as const, retry };
+  if (!res || res.key !== key) return { status: "loading" as const, retry };
+  if (res.error !== undefined) return { status: "error" as const, error: res.error, retry };
+  return { status: "ready" as const, data: res.data as T, retry };
 }
 
 interface Result {

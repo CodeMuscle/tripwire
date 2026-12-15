@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Red_Hat_Display, Red_Hat_Mono, Red_Hat_Text } from "next/font/google";
+import { CursorGlow } from "@/components/shell/cursor-glow";
 import { TopBar } from "@/components/shell/top-bar";
+import { THEME_BOOT } from "@/lib/theme-boot";
 import "./globals.css";
 
 const head = Red_Hat_Display({ subsets: ["latin"], weight: ["600"], variable: "--font-head" });
@@ -14,14 +16,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f1ea",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f4f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#16181b" },
+  ],
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${head.variable} ${text.variable} ${figure.variable}`}>
+    <html lang="en" className={`${head.variable} ${text.variable} ${figure.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Sets the stored colour mode and look before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
       <body>
+        <CursorGlow />
         <TopBar />
         <main id="main" className="mx-auto w-full max-w-[1280px] px-4 pb-24 sm:px-6 lg:px-10">
           {children}

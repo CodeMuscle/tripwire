@@ -62,7 +62,7 @@ export function HoldersView({ report }: { report: Report }) {
   const wallets = useWallets();
   const h = report.holders;
   return (
-    <section aria-labelledby="holders-title" className="space-y-3">
+    <section aria-labelledby="holders-title" className="panel sweep fx-edge space-y-3">
       <SectionHead title="Top holders" id="holders-title">
         {h ? <SourceLink source={h.source} /> : null}
       </SectionHead>
@@ -133,12 +133,12 @@ export function WhalesView({ report }: { report: Report }) {
   }, [w, wallets, report.chain]);
 
   return (
-    <section aria-labelledby="whales-title" className="space-y-3">
+    <section aria-labelledby="whales-title" className="panel sweep fx-edge space-y-3">
       <SectionHead title="Whale trades, last 24 hours" id="whales-title">
         {w ? <SourceLink source={w.source} /> : null}
       </SectionHead>
       {buyers.length >= 2 ? (
-        <p className="bg-signal text-ink rounded-md px-3 py-2 text-[15px] font-medium" role="status">
+        <p className="bg-signal text-signal-ink rounded-md px-3 py-2 text-[15px] font-medium" role="status">
           {buyers.length} wallets on your list bought this coin: {buyers.map((b) => b.label).join(", ")}
         </p>
       ) : buyers.length === 1 ? (
@@ -162,7 +162,7 @@ export function WhalesView({ report }: { report: Report }) {
                   type="button"
                   aria-pressed={side === s}
                   onClick={() => setSide(s)}
-                  className="text-muted-foreground hover:text-ink aria-pressed:bg-signal aria-pressed:text-ink min-h-8 rounded-[4px] px-3 text-sm font-medium"
+                  className="text-muted-foreground hover:text-ink aria-pressed:bg-signal aria-pressed:text-signal-ink min-h-8 rounded-[4px] px-3 text-sm font-medium"
                 >
                   {s === "all" ? "All" : s === "buy" ? "Buys" : "Sells"}
                 </button>

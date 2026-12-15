@@ -22,7 +22,7 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
       className={cn(
-        "border-ink text-muted-foreground border-b py-2 pr-4 text-left text-sm font-medium whitespace-nowrap",
+        "border-rule-2 text-muted-foreground border-b py-2 pr-4 text-left text-sm font-medium whitespace-nowrap",
         className,
       )}
       {...props}

@@ -1,43 +1,43 @@
-/* Hallmark · shape: app screen · genre: modern-minimal · theme: Furrow (deal 1/3, seed tripwire-multi-chain-memecoin-token-d573·14ce173c·2026-12-15·r0)
- * nav: top bar, wordmark and four destinations · signature: the inspection record, a notebook card with the score and six engine rows · states: loading, empty, error, full
- * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, ruled tables and one notebook card per screen, no map: the land metaphor does not fit tokens, so the Range is the ruled index and the record */
+/* Tripwire · looks: Console (graphite panels, amber signal) and Vantage (blue-black, lime signal)
+ * type: Red Hat Display / Text / Mono · motion: scanner sweep on entry, glowing edge near the cursor
+ * states: loading, empty, error, partial ("not checked"), full */
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* Furrow tokens, mapped onto shadcn/ui names. Every colour and face on the page goes through these. */
+/* Console (default) and Vantage, each light and dark, mapped onto shadcn/ui names.
+ * The <html> element carries .dark and data-look; a script in <head> sets both before first paint. */
 :root {
   color-scheme: light;
-  --color-paper: oklch(96% 0.011 85);
-  --color-paper-2: oklch(99.5% 0.005 85);
-  --color-paper-3: oklch(92% 0.016 85);
-  --color-ink: oklch(18% 0.006 60);
-  --color-ink-2: oklch(28% 0.008 60);
-  --color-muted-ink: oklch(44% 0.012 60);
-  --color-rule: oklch(88% 0.013 85);
-  --color-signal: oklch(70% 0.19 40);
-  --color-signal-ink: oklch(18% 0.006 60);
-  --color-signal-soft: oklch(91% 0.05 50);
-  --color-focus: oklch(60% 0.19 40);
-  --color-grass: oklch(48% 0.11 150);
-  --color-grass-soft: oklch(92% 0.04 150);
-  --color-red: oklch(52% 0.19 27);
-  --color-red-soft: oklch(93% 0.04 27);
-  --color-amber-ink: oklch(50% 0.12 70);
-  --color-amber-soft: oklch(93% 0.06 85);
-  --color-grid: oklch(90% 0.014 85);
-
-  --radius: 10px;
-  --radius-entry: 14px;
+  --color-paper: oklch(96.5% 0.004 250);
+  --color-paper-2: oklch(99.5% 0.002 250);
+  --color-paper-3: oklch(92.5% 0.006 250);
+  --color-ink: oklch(20% 0.01 250);
+  --color-ink-2: oklch(33% 0.01 250);
+  --color-muted-ink: oklch(46% 0.012 250);
+  --color-rule: oklch(89% 0.006 250);
+  --color-rule-2: oklch(80% 0.008 250);
+  --color-signal: oklch(80% 0.15 78);
+  --color-signal-ink: oklch(18% 0.04 75);
+  --color-signal-soft: oklch(92% 0.06 80);
+  --color-focus: oklch(55% 0.13 245);
+  --color-grass: oklch(47% 0.12 150);
+  --color-grass-soft: color-mix(in oklab, oklch(47% 0.12 150) 12%, oklch(99.5% 0.002 250));
+  --color-red: oklch(51% 0.18 25);
+  --color-red-soft: color-mix(in oklab, oklch(51% 0.18 25) 10%, oklch(99.5% 0.002 250));
+  --color-amber-ink: oklch(50% 0.11 65);
+  --color-amber-soft: oklch(93% 0.05 80);
+  --color-grid: color-mix(in oklab, oklch(89% 0.006 250) 55%, oklch(99.5% 0.002 250));
+  --color-scrim: oklch(20% 0.01 250 / 0.35);
+  --radius: 8px;
+  --radius-entry: 8px;
   --radius-pill: 6px;
-  --shadow-lift:
-    0 1px 1px oklch(18% 0.006 60 / 0.1), 0 2px 4px -1px oklch(18% 0.006 60 / 0.1),
-    0 24px 44px -20px oklch(18% 0.006 60 / 0.42);
+  --shadow-lift: 0 1px 2px oklch(20% 0.02 250 / 0.35), 0 18px 40px -24px oklch(20% 0.02 250 / 0.35);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-micro: 120ms;
   --dur-short: 220ms;
+  --nav-h: 64px;
 
   --background: var(--color-paper);
   --foreground: var(--color-ink);
@@ -55,8 +55,92 @@
   --accent-foreground: var(--color-ink);
   --destructive: var(--color-red);
   --border: var(--color-rule);
-  --input: var(--color-muted-ink);
+  --input: var(--color-rule-2);
   --ring: var(--color-focus);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-paper: oklch(17% 0.008 250);
+  --color-paper-2: oklch(21% 0.009 250);
+  --color-paper-3: oklch(13.5% 0.007 250);
+  --color-ink: oklch(95% 0.005 250);
+  --color-ink-2: oklch(83% 0.008 250);
+  --color-muted-ink: oklch(71% 0.01 250);
+  --color-rule: oklch(29% 0.01 250);
+  --color-rule-2: oklch(38% 0.012 250);
+  --color-signal: oklch(82% 0.15 80);
+  --color-signal-ink: oklch(18% 0.04 75);
+  --color-signal-soft: oklch(29% 0.05 80);
+  --color-focus: oklch(77% 0.12 245);
+  --color-grass: oklch(76% 0.15 150);
+  --color-grass-soft: color-mix(in oklab, oklch(76% 0.15 150) 14%, oklch(21% 0.009 250));
+  --color-red: oklch(72% 0.16 25);
+  --color-red-soft: color-mix(in oklab, oklch(72% 0.16 25) 16%, oklch(21% 0.009 250));
+  --color-amber-ink: oklch(82% 0.14 80);
+  --color-amber-soft: oklch(29% 0.05 80);
+  --color-grid: color-mix(in oklab, oklch(29% 0.01 250) 55%, oklch(21% 0.009 250));
+  --color-scrim: oklch(5% 0.01 250 / 0.6);
+  --radius: 8px;
+  --radius-entry: 8px;
+  --radius-pill: 6px;
+  --shadow-lift: 0 1px 2px oklch(5% 0.01 250 / 0.7), 0 18px 40px -24px oklch(5% 0.01 250 / 0.7);
+}
+
+:root[data-look="vantage"] {
+  color-scheme: light;
+  --color-paper: oklch(97.5% 0.006 235);
+  --color-paper-2: oklch(99.6% 0.003 235);
+  --color-paper-3: oklch(93.5% 0.01 235);
+  --color-ink: oklch(19% 0.02 240);
+  --color-ink-2: oklch(32% 0.02 240);
+  --color-muted-ink: oklch(46% 0.02 240);
+  --color-rule: oklch(89% 0.01 235);
+  --color-rule-2: oklch(80% 0.014 235);
+  --color-signal: oklch(87% 0.19 126);
+  --color-signal-ink: oklch(19% 0.04 126);
+  --color-signal-soft: oklch(93% 0.08 126);
+  --color-focus: oklch(45% 0.14 135);
+  --color-grass: oklch(46% 0.13 140);
+  --color-grass-soft: color-mix(in oklab, oklch(46% 0.13 140) 12%, oklch(99.6% 0.003 235));
+  --color-red: oklch(51% 0.18 25);
+  --color-red-soft: color-mix(in oklab, oklch(51% 0.18 25) 10%, oklch(99.6% 0.003 235));
+  --color-amber-ink: oklch(50% 0.11 70);
+  --color-amber-soft: oklch(93% 0.05 85);
+  --color-grid: color-mix(in oklab, oklch(89% 0.01 235) 55%, oklch(99.6% 0.003 235));
+  --color-scrim: oklch(19% 0.02 240 / 0.35);
+  --radius: 4px;
+  --radius-entry: 4px;
+  --radius-pill: 3px;
+  --shadow-lift: 0 1px 2px oklch(19% 0.03 240 / 0.35), 0 18px 40px -24px oklch(19% 0.03 240 / 0.35);
+}
+
+:root[data-look="vantage"].dark {
+  color-scheme: dark;
+  --color-paper: oklch(13.5% 0.012 235);
+  --color-paper-2: oklch(17% 0.014 235);
+  --color-paper-3: oklch(21% 0.016 235);
+  --color-ink: oklch(95% 0.006 230);
+  --color-ink-2: oklch(82% 0.012 230);
+  --color-muted-ink: oklch(68% 0.016 230);
+  --color-rule: oklch(27% 0.014 235);
+  --color-rule-2: oklch(36% 0.016 235);
+  --color-signal: oklch(89% 0.19 126);
+  --color-signal-ink: oklch(19% 0.04 126);
+  --color-signal-soft: oklch(30% 0.07 126);
+  --color-focus: oklch(89% 0.19 126);
+  --color-grass: oklch(85% 0.17 130);
+  --color-grass-soft: color-mix(in oklab, oklch(85% 0.17 130) 14%, oklch(17% 0.014 235));
+  --color-red: oklch(72% 0.16 25);
+  --color-red-soft: color-mix(in oklab, oklch(72% 0.16 25) 16%, oklch(17% 0.014 235));
+  --color-amber-ink: oklch(84% 0.13 85);
+  --color-amber-soft: oklch(29% 0.05 85);
+  --color-grid: color-mix(in oklab, oklch(27% 0.014 235) 55%, oklch(17% 0.014 235));
+  --color-scrim: oklch(4% 0.01 235 / 0.6);
+  --radius: 4px;
+  --radius-entry: 4px;
+  --radius-pill: 3px;
+  --shadow-lift: 0 1px 2px oklch(4% 0.01 235 / 0.75), 0 18px 40px -24px oklch(4% 0.01 235 / 0.75);
 }
 
 @theme inline {
@@ -91,6 +175,10 @@
   --color-paper-2: var(--color-paper-2);
   --color-paper-3: var(--color-paper-3);
   --color-rule: var(--color-rule);
+  --color-rule-2: var(--color-rule-2);
+  --color-focus: var(--color-focus);
+  --color-muted-ink: var(--color-muted-ink);
+  --color-signal-ink: var(--color-signal-ink);
   --color-signal: var(--color-signal);
   --color-signal-soft: var(--color-signal-soft);
   --color-grass: var(--color-grass);
@@ -158,16 +246,128 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* The notebook card: the inspection record's surface. */
+/* The inspection record's surface: the strongest panel on the page. */
 @utility notebook {
   background:
-    linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / 8px 8px,
-    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / 8px 8px,
+    radial-gradient(120% 80% at 0% 0%, color-mix(in oklab, var(--color-signal) 7%, transparent), transparent 60%),
     var(--color-paper-2);
 }
 
+/* Hairline panel: every top-level section on a page sits on one. */
+@utility panel {
+  position: relative;
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  @media (width >= 40rem) {
+    padding: 1.5rem;
+  }
+}
+
 @utility ruled {
-  border-top: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-rule-2);
+}
+
+/* Vantage marks panels with corner ticks instead of a full frame weight. */
+:root[data-look="vantage"] .panel,
+:root[data-look="vantage"] .notebook {
+  background-image:
+    linear-gradient(var(--color-signal), var(--color-signal)),
+    linear-gradient(var(--color-signal), var(--color-signal)),
+    linear-gradient(var(--color-signal), var(--color-signal)), linear-gradient(var(--color-signal), var(--color-signal));
+  background-size:
+    10px 1px,
+    1px 10px,
+    10px 1px,
+    1px 10px;
+  background-position:
+    -1px -1px,
+    -1px -1px,
+    calc(100% + 1px) calc(100% + 1px),
+    calc(100% + 1px) calc(100% + 1px);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+}
+
+/* Scanner sweep: a panel arrives with one pass of light across it. Stagger with --d. */
+@keyframes sweep-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sweep-pass {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+@utility sweep {
+  isolation: isolate;
+  animation: sweep-in 0.32s var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      100deg,
+      transparent 20%,
+      color-mix(in oklab, var(--color-signal) 22%, transparent) 50%,
+      transparent 80%
+    );
+    transform: translateX(-110%);
+    animation: sweep-pass 0.9s var(--ease-out) both;
+    animation-delay: calc(var(--d, 0ms) + 60ms);
+  }
+}
+/* Panels that share a parent arrive one after another. */
+.sweep:nth-child(2) {
+  --d: 70ms;
+}
+.sweep:nth-child(3) {
+  --d: 140ms;
+}
+.sweep:nth-child(4) {
+  --d: 210ms;
+}
+.sweep:nth-child(n + 5) {
+  --d: 280ms;
+}
+/* The sweep's light stays inside the panel. */
+.sweep {
+  overflow: clip;
+  overflow-clip-margin: 2px;
+}
+
+/* Glowing edge near the cursor. CursorGlow writes --mx and --my (px, relative to each panel). */
+.fx-edge::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    260px circle at var(--mx, -999px) var(--my, -999px),
+    var(--color-signal),
+    color-mix(in oklab, var(--color-signal) 35%, transparent) 35%,
+    transparent 70%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
 }
 
 @keyframes pulse-soft {
@@ -178,10 +378,26 @@
     opacity: 1;
   }
 }
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
 @utility skeleton {
-  background: var(--color-paper-3);
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in oklab, var(--color-signal) 12%, transparent) 50%,
+      transparent 70%
+    )
+    0 0 / 200% 100% var(--color-paper-3);
   border-radius: var(--radius-pill);
-  animation: pulse-soft 0.9s var(--ease-out) infinite alternate;
+  animation:
+    shimmer 1.4s linear infinite,
+    pulse-soft 0.9s var(--ease-out) infinite alternate;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -19,7 +19,7 @@ test.describe("with upstreams (replayed real responses)", () => {
     await page.goto(LIVE);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Check a token before you buy it");
     await page.getByLabel("Contract, pool link or ticker").fill(BRETT);
-    await page.getByRole("button", { name: "Scan" }).click();
+    await page.getByRole("button", { name: "Scan", exact: true }).click();
 
     await expect(page).toHaveURL(/chain=base/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("BRETT", { timeout: 20_000 });
@@ -46,7 +46,7 @@ test.describe("with upstreams (replayed real responses)", () => {
   test("input that is not an address or ticker is caught before any request", async ({ page }) => {
     await page.goto(LIVE);
     await page.getByLabel("Contract, pool link or ticker").fill("hello there friend");
-    await page.getByRole("button", { name: "Scan" }).click();
+    await page.getByRole("button", { name: "Scan", exact: true }).click();
     await expect(page.locator("#scan-hint")).toContainText("does not look like a contract address");
   });
 
@@ -69,7 +69,7 @@ test.describe("with every upstream down", () => {
 
   test("a ticker search reports the failure instead of an empty list", async ({ page }) => {
     await page.goto(`${DOWN}/?q=BRETT`);
-    await expect(page.locator("p[role=alert]")).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator("main [role=alert]")).toBeVisible({ timeout: 20_000 });
   });
 });
 
@@ -98,6 +98,47 @@ test.describe("wallets and settings stay in the browser", () => {
     await page.getByRole("button", { name: "Save key" }).click();
     await expect(page.getByText("Kept until you close this tab")).toBeVisible();
     expect(await page.evaluate(() => localStorage.getItem("tripwire:anthropic-key"))).toBeNull();
+  });
+});
+
+test.describe("command palette and colour mode", () => {
+  test("opens under the navbar on the section in view and runs its actions", async ({ page }) => {
+    await page.goto(`${LIVE}/?chain=base&address=${BRETT}`);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("BRETT", { timeout: 20_000 });
+    await page.evaluate(() => {
+      const sec = document.getElementById("holders-title")!.closest("section")!;
+      window.scrollTo(0, sec.getBoundingClientRect().top + window.scrollY - 80);
+    });
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog", { name: "Command palette" });
+    await expect(dialog).toBeVisible();
+    // Sits right under the navbar.
+    const nav = await page.locator("header").boundingBox();
+    await expect
+      .poll(async () => Math.abs(((await dialog.boundingBox())?.y ?? 0) - ((nav?.y ?? 0) + (nav?.height ?? 0))))
+      .toBeLessThan(3);
+    // The section in view is listed first.
+    await expect(dialog.getByRole("option").first()).toContainText(/holders/i);
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+
+    // Pasting a contract offers to scan it.
+    await page.keyboard.press("Control+k");
+    await dialog.getByRole("combobox").fill(BONK);
+    await expect(dialog.getByRole("option").first()).toContainText("Scan");
+  });
+
+  test("the three-icon switch sets light, dark and system", async ({ page }) => {
+    await page.goto(`${LIVE}/settings`);
+    const group = page.getByRole("radiogroup", { name: "Colour mode" }).first();
+    await group.getByRole("radio", { name: "Dark" }).click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await page.reload();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    await group.getByRole("radio", { name: "Light" }).click();
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
+    await page.getByText("Vantage", { exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-look", "vantage");
   });
 });
 

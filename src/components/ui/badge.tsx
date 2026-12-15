@@ -13,7 +13,7 @@ const badgeVariants = cva(
         amber: "bg-amber-soft text-amber-ink",
         red: "bg-red-soft text-red",
         ink: "bg-ink text-paper-2",
-        signal: "bg-signal text-ink",
+        signal: "bg-signal text-signal-ink",
       },
     },
     defaultVariants: { variant: "default" },

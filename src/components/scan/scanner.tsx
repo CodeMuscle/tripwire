@@ -9,7 +9,7 @@ import { HoldersView, WhalesView } from "@/components/report/flows";
 import { NarrativeView } from "@/components/report/narrative";
 import { PriceChart } from "@/components/report/price-chart";
 import { Record } from "@/components/report/record";
-import { Skeleton } from "@/components/report/bits";
+import { Skeleton, ErrorNote } from "@/components/report/bits";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -83,7 +83,7 @@ export function Scanner() {
         state.status === "loading" || state.status === "idle" ? (
           <ReportSkeleton />
         ) : state.status === "error" ? (
-          <div role="alert" className="border-red bg-red-soft space-y-3 rounded-xl border p-5">
+          <div role="alert" className="border-red/40 bg-red-soft sweep relative space-y-3 rounded-xl border p-5">
             <h2 className="text-red text-xl">The scan did not finish</h2>
             <p className="text-ink-2 text-[15px]">{state.error}</p>
             <Button variant="secondary" onClick={refresh} disabled={state.retrying}>
@@ -156,6 +156,7 @@ function ScanForm({ initial, chain }: { initial: string; chain: string }) {
           <Label htmlFor="scan-input">Contract, pool link or ticker</Label>
           <Input
             id="scan-input"
+            data-command="Type a contract or ticker to scan"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Contract address, DexScreener link, or $TICKER"
@@ -210,11 +211,7 @@ function Candidates({ state, q }: { state: ReturnType<typeof useResolve>; q: str
       </div>
     );
   if (state.status === "error")
-    return (
-      <p role="alert" className="bg-red-soft text-red rounded-md px-3 py-2 text-[15px]">
-        {state.error}
-      </p>
-    );
+    return <ErrorNote onRetry={state.retry}>DexScreener did not answer the lookup: {state.error}</ErrorNote>;
   if (!state.data.candidates.length)
     return (
       <p className="border-rule text-ink-2 rounded-md border border-dashed px-3 py-2 text-[15px]">
@@ -223,14 +220,14 @@ function Candidates({ state, q }: { state: ReturnType<typeof useResolve>; q: str
     );
   if (state.data.candidates.length === 1) return <ReportSkeleton />;
   return (
-    <section aria-labelledby="cands-title" className="space-y-3">
+    <section aria-labelledby="cands-title" className="panel sweep fx-edge space-y-3">
       <h2 id="cands-title" className="text-xl">
         {state.data.candidates.length} tokens match &ldquo;{q}&rdquo;
       </h2>
       <p className="text-muted-foreground text-[15px]">
         Deepest liquidity first. Copies often share a ticker, so check the chain and the address.
       </p>
-      <ul className="border-ink border-t">
+      <ul className="border-rule-2 border-t">
         {state.data.candidates.map((c) => (
           <li key={`${c.chain}:${c.address}`} className="border-rule border-b">
             <Link
@@ -273,7 +270,7 @@ function EmptyState() {
   return (
     <section
       aria-labelledby="how-title"
-      className="border-ink grid gap-8 border-t pt-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+      className="panel sweep fx-edge grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
     >
       <div>
         <h2 id="how-title" className="text-2xl">

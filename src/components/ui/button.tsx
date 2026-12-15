@@ -3,16 +3,16 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-/** Furrow's moulded keys: tangerine primary with ink text, white secondary, a lit top edge, sinks 1px when pressed. */
+/** Console keys: signal primary with its own ink, hairline secondary, a faint lit top edge, sinks 1px when pressed. */
 const buttonVariants = cva(
   "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border font-medium transition-[background-color,border-color,transform] duration-[var(--dur-micro)] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-55 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "border-[color-mix(in_oklab,var(--color-signal)_78%,var(--color-ink))] bg-signal text-ink shadow-[inset_0_1px_0_color-mix(in_oklab,white_32%,transparent),inset_0_-1px_0_color-mix(in_oklab,var(--color-ink)_10%,transparent)] hover:bg-[color-mix(in_oklab,var(--color-signal)_90%,var(--color-ink))]",
+          "border-[color-mix(in_oklab,var(--color-signal)_80%,var(--color-signal-ink))] bg-signal text-signal-ink shadow-[inset_0_1px_0_color-mix(in_oklab,white_32%,transparent)] hover:bg-[color-mix(in_oklab,var(--color-signal)_88%,var(--color-signal-ink))]",
         secondary:
-          "border-rule bg-paper-2 text-ink shadow-[inset_0_1px_0_white,0_1px_1px_var(--color-rule)] hover:border-[var(--color-muted-ink)]",
+          "border-rule-2 bg-paper-2 text-ink shadow-[inset_0_1px_0_color-mix(in_oklab,white_8%,transparent)] hover:border-[var(--color-muted-ink)] hover:bg-paper-3",
         ghost: "border-transparent bg-transparent text-ink hover:bg-paper-3",
         link: "h-auto border-transparent p-0 text-ink underline underline-offset-4 hover:text-ink-2",
       },
